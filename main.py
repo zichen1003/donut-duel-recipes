@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Donut Duel: Recipes Go Head to Head — make.fun bounty entry (program/v1).
+
+Writes the full donut recipe to /output/entry.txt:
+a complete glazed yeast donut recipe with exact amounts, method,
+times, temperatures and glaze. Deterministic: the same text on
+every run, no network, no input.
+"""
+
+import os
+import stat
+
+ENTRY = 'Classic Glazed Yeast Donuts (makes 12)\n\nDough: 500g bread flour, 240ml warm milk (40C), 7g instant yeast, 50g sugar, 1 tsp salt, 2 eggs, 60g soft butter, 1 tsp vanilla.\nStir yeast and sugar into the milk; rest 5 min until foamy. Add flour, salt, eggs and vanilla; knead 8 min. Work in the butter; knead 5 min until smooth. Cover and rise 1 hr until doubled.\nRoll 1.5cm thick; cut 8cm rings with 3cm holes. Rise 30 min.\nFry in oil at 175C, 60-90 sec per side, until golden. Drain 2 min.\nGlaze: whisk 150g icing sugar, 3 tbsp milk, 1/2 tsp vanilla. Dip warm donuts; set 10 min.\nTip: oil under 170C makes greasy donuts; over 180C burns the outside before the inside cooks.'
+
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
+
+
+def main() -> None:
+    assert 1 <= len(ENTRY) + 1 <= 1000, f"entry file is {len(ENTRY) + 1} chars, must be 1-1000"
+    assert ENTRY.strip(), "entry must not be only whitespace"
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(ENTRY + "\n")
+    # The grader collects the output as another user: leave it world-readable.
+    # (Never chmod /output itself: the grader mounts it owned by root and a
+    # chmod of it fails with EPERM, which exits the run with code 1.)
+    os.chmod(OUTPUT_PATH, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+
+
+if __name__ == "__main__":
+    main()
